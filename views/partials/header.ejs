@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PythonPrep - <%= typeof title !=='undefined' ? title : 'Python Interview Preparation' %>
+  </title>
+  <meta name="description"
+    content="A comprehensive full-stack platform containing curated python interview questions and interactive learning topics to help you land your dream software engineering job.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+<body>
+  <header>
+    <nav class="nav-container" aria-label="Main Navigation">
+      <a href="/" class="logo" id="nav-logo">
+        <div class="logo-icon">Py</div>
+        <span>Py-Prep</span>
+      </a>
+      <ul class="nav-links">
+        <li>
+          <a href="/" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>"
+            id="nav-home">Dashboard</a>
+        </li>
+        <li>
+          <a href="/questions"
+            class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'questions' ? 'active' : '' %>"
+            id="nav-questions">Questions</a>
+        </li>
+        <li>
+          <a href="/learning"
+            class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'learning' ? 'active' : '' %>"
+            id="nav-learning">Learning Center</a>
+        </li>
+      </ul>
+    </nav>
+  </header>

@@ -1,0 +1,95 @@
+<%- include('partials/header') %>
+
+<main>
+  <div style="max-width: 850px; margin: 0 auto; margin-bottom: 2rem;">
+    <h1>Interview Questions</h1>
+    <p style="color: var(--text-secondary);">Browse Python questions categorized by difficulty level. Click on any question to view the detailed explanation and solution code.</p>
+  </div>
+
+  <!-- Difficulty Filter Tabs -->
+  <div class="tabs-container" role="tablist">
+    <a href="/questions" class="tab-btn <%= !selectedDifficulty ? 'active' : '' %>" role="tab">All</a>
+    <a href="/questions?difficulty=Easy" class="tab-btn <%= selectedDifficulty === 'Easy' ? 'active' : '' %>" data-difficulty="Easy" role="tab">Easy</a>
+    <a href="/questions?difficulty=Medium" class="tab-btn <%= selectedDifficulty === 'Medium' ? 'active' : '' %>" data-difficulty="Medium" role="tab">Medium</a>
+    <a href="/questions?difficulty=Hard" class="tab-btn <%= selectedDifficulty === 'Hard' ? 'active' : '' %>" data-difficulty="Hard" role="tab">Hard</a>
+  </div>
+
+  <div class="questions-list">
+    <% if (questions.length === 0) { %>
+      <div style="text-align: center; padding: 3rem; color: var(--text-muted);">
+        <p>No questions found in this category.</p>
+      </div>
+    <% } else { %>
+      <% questions.forEach(function(question) { %>
+        <div class="question-item" id="q-<%= question._id %>">
+          <div class="question-header">
+            <div class="question-meta">
+              <span class="badge <%= question.difficulty.toLowerCase() %>"><%= question.difficulty %></span>
+              <span class="question-title"><%= question.title %></span>
+            </div>
+            <div class="toggle-icon">&#9662;</div>
+          </div>
+          <div class="question-body">
+            <div class="question-content">
+              <p class="question-desc"><%= question.description %></p>
+              
+              <div class="answer-section">
+                <div class="answer-title">Explanation & Solution</div>
+                <div class="answer-text">
+                  <!-- Replaces markdown code blocks and backticks for simple visualization -->
+                  <% 
+                    let codeBlocks = [];
+                    let formattedAnswer = question.answer
+                      .replace(/```python(.*?)```/gs, function(match, code) {
+                        const placeholder = `__CODE_BLOCK_${codeBlocks.length}__`;
+                        codeBlocks.push('<pre><code class="language-python">' + code.trim().replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</code></pre>');
+                        return placeholder;
+                      })
+                      .replace(/`([^`]+)`/g, '<code>$1</code>')
+                      .replace(/\n/g, '<br>')
+                      .replace(/__CODE_BLOCK_(\d+)__/g, function(match, index) {
+                        return codeBlocks[parseInt(index, 10)];
+                      });
+                  %>
+                  <%- formattedAnswer %>
+                </div>
+              </div>
+
+              <% if (question.tags && question.tags.length > 0) { %>
+                <div class="tags-container">
+                  <% question.tags.forEach(function(tag) { %>
+                    <span class="tag">#<%= tag %></span>
+                  <% }); %>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    <% } %>
+  </div>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add interactive click behavior to open/close answer collapsible containers
+    const headers = document.querySelectorAll('.question-header');
+    
+    headers.forEach(header => {
+      header.addEventListener('click', function() {
+        const item = this.parentElement;
+        
+        // Close other open questions for accordion-like behavior (optional, let's make it toggleable individually)
+        const isOpen = item.classList.contains('open');
+        
+        if (isOpen) {
+          item.classList.remove('open');
+        } else {
+          item.classList.add('open');
+        }
+      });
+    });
+  });
+</script>
+
+<%- include('partials/footer') %>

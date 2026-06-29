@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+<main>
+  <div style="margin-bottom: 2rem;">
+    <h1>Learning Center</h1>
+    <p style="color: var(--text-secondary);">Master core Python concepts and patterns step by step. Select a topic from the sidebar to learn more.</p>
+  </div>
+
+  <div class="learning-layout">
+    <!-- Sidebar topics list -->
+    <aside class="sidebar-topics">
+      <div class="sidebar-title">Topics</div>
+      <nav class="topic-list" aria-label="Topics Navigation">
+        <% topics.forEach(function(topic) { %>
+          <a href="/learning?topic=<%= topic.slug %>" 
+             class="topic-item-btn <%= selectedTopic && selectedTopic.slug === topic.slug ? 'active' : '' %>"
+             id="topic-link-<%= topic.slug %>">
+            <%= topic.title %>
+          </a>
+        <% }); %>
+      </nav>
+    </aside>
+
+    <!-- Main detailed viewport -->
+    <section class="learning-content-view" aria-live="polite">
+      <% if (selectedTopic) { %>
+        <h2 class="learning-title" id="topic-title"><%= selectedTopic.title %></h2>
+        <div class="learning-explanation" id="topic-explanation">
+          <p><%= selectedTopic.explanation %></p>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--primary); letter-spacing: 0.5px;">Example Code Snippet</span>
+          <pre><code class="language-python"><%= selectedTopic.codeSnippet %></code></pre>
+        </div>
+      <% } else { %>
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-muted); text-align: center; padding: 3rem 0;">
+          <p>No learning topics found. Please run the seed script to populate the database.</p>
+        </div>
+      <% } %>
+    </section>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

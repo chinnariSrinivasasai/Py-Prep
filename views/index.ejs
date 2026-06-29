@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+<main>
+  <section class="hero">
+    <h1>Level Up Your Python Skills</h1>
+    <p class="subtitle">Prepare for technical Python developer interviews with curated questions, explanations, and topic-based code lessons.</p>
+  </section>
+
+  <!-- Quick Database Stats Dashboard -->
+  <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 3.5rem; flex-wrap: wrap;">
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem 1.75rem; text-align: center; min-width: 140px;">
+      <div style="font-size: 1.85rem; font-weight: 700; color: var(--primary);"><%= stats.totalQuestions %></div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-top: 0.25rem;">Total Questions</div>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem 1.75rem; text-align: center; min-width: 140px;">
+      <div style="font-size: 1.85rem; font-weight: 700; color: var(--easy);"><%= stats.easyCount %></div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-top: 0.25rem;">Easy</div>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem 1.75rem; text-align: center; min-width: 140px;">
+      <div style="font-size: 1.85rem; font-weight: 700; color: var(--medium);"><%= stats.mediumCount %></div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-top: 0.25rem;">Medium</div>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem 1.75rem; text-align: center; min-width: 140px;">
+      <div style="font-size: 1.85rem; font-weight: 700; color: var(--hard);"><%= stats.hardCount %></div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-top: 0.25rem;">Hard</div>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem 1.75rem; text-align: center; min-width: 140px;">
+      <div style="font-size: 1.85rem; font-weight: 700; color: #818cf8;"><%= stats.totalTopics %></div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-top: 0.25rem;">Learning Topics</div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="glass-card" id="card-questions">
+      <div class="card-icon" style="color: var(--primary);">?</div>
+      <h2 class="card-title">Interview Questions</h2>
+      <p class="card-desc">Practice Python coding and theoretical questions categorized by difficulty level (Easy, Medium, Hard). Includes comprehensive explanations.</p>
+      <a href="/questions" class="card-btn">Practice Questions <span>&rarr;</span></a>
+    </div>
+
+    <div class="glass-card" id="card-learning">
+      <div class="card-icon" style="color: #818cf8;">&lt;/&gt;</div>
+      <h2 class="card-title">Learning Center</h2>
+      <p class="card-desc">Review core Python concepts such as Generators, Decorators, OOP structure, and complex Data Structures with illustrative code snippets.</p>
+      <a href="/learning" class="card-btn">Start Learning <span>&rarr;</span></a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
